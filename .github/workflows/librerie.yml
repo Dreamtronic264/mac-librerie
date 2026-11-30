@@ -14,7 +14,7 @@ jobs:
       - name: Strumenti
         run: brew install nasm pkg-config || true
       - name: Compila wxWidgets, SDL e ffmpeg
-        run: ./costruisci.sh
+        run: bash costruisci.sh
       - name: Pacchetto
         run: |
           tar -cJf librerie-mac.tar.xz -C "$HOME" deps
