@@ -1,0 +1,28 @@
+name: librerie-mac
+on:
+  workflow_dispatch:
+  push:
+    paths: [ 'costruisci.sh', '.github/workflows/librerie.yml' ]
+permissions:
+  contents: write
+jobs:
+  librerie:
+    runs-on: macos-14
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strumenti
+        run: brew install nasm pkg-config || true
+      - name: Compila wxWidgets, SDL e ffmpeg
+        run: ./costruisci.sh
+      - name: Pacchetto
+        run: |
+          tar -cJf librerie-mac.tar.xz -C "$HOME" deps
+          ls -la librerie-mac.tar.xz
+      - name: Pubblica (release "librerie")
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete librerie --yes --cleanup-tag || true
+          gh release create librerie librerie-mac.tar.xz --title "Librerie per il convertitore (Mac)" \
+            --notes "wxWidgets 3.2.8, SDL 2.30.11, ffmpeg 7.1.1 (LGPL) per macOS 10.13+, universali. Compilati da costruisci.sh."
