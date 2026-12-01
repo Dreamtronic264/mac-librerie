@@ -41,7 +41,7 @@ for A in arm64 x86_64; do
     CROSS=""; [ "$A" != "$(uname -m)" ] && CROSS="--enable-cross-compile"
     PKG_CONFIG_PATH="$S/sdl/lib/pkgconfig" "$S/ffmpeg-$FF/configure" --prefix="$S/ffi-$A" \
         --arch=$A --target-os=darwin $CROSS --cc="clang -arch $A" --cxx="clang++ -arch $A" \
-        --extra-cflags="-mmacosx-version-min=$MIN" --extra-ldflags="-mmacosx-version-min=$MIN" \
+        --extra-cflags="-mmacosx-version-min=$MIN" --extra-ldflags="-mmacosx-version-min=$MIN" --extra-libs=-liconv \
         --pkg-config-flags=--static --disable-shared --enable-static --disable-doc --disable-debug \
         --disable-network --disable-autodetect --enable-zlib --enable-bzlib --enable-iconv \
         --enable-sdl2 --enable-ffplay > /dev/null
