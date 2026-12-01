@@ -25,4 +25,4 @@ jobs:
         run: |
           gh release delete librerie --yes --cleanup-tag || true
           gh release create librerie librerie-mac.tar.xz --title "Librerie per il convertitore (Mac)" \
-            --notes "wxWidgets 3.2.8, SDL 2.30.11, ffmpeg 7.1.1 (LGPL) per macOS 10.13+, universali. Compilati da costruisci.sh."
+            --notes "wxWidgets 3.2.8, SDL 2.30.11, ffmpeg 7.1.1 (GPL) per macOS 10.13+, universali. Compilati da costruisci.sh."

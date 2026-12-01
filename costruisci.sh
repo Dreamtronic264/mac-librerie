@@ -3,7 +3,7 @@
 # Compila, per macOS 10.13 e successivi, in versione "universale" (Intel x86_64 + Apple Silicon arm64):
 #   - wxWidgets 3.2.8 statico (interfaccia del programma)
 #   - SDL 2 statico (serve a ffplay)
-#   - ffmpeg, ffplay, ffprobe (LGPL, nessuna libreria esterna, niente rete)
+#   - ffmpeg, ffplay, ffprobe (GPL come la build per Windows: serve il filtro "eq"; nessuna libreria esterna, niente rete)
 # e mette tutto in librerie-mac.tar.xz (cartelle wx/, bin/, licenze/), da estrarre in $HOME/deps.
 set -euo pipefail
 MIN=10.13
@@ -42,14 +42,14 @@ for A in arm64 x86_64; do
     PKG_CONFIG_PATH="$S/sdl/lib/pkgconfig" "$S/ffmpeg-$FF/configure" --prefix="$S/ffi-$A" \
         --arch=$A --target-os=darwin $CROSS --cc="clang -arch $A" --cxx="clang++ -arch $A" \
         --extra-cflags="-mmacosx-version-min=$MIN" --extra-ldflags="-mmacosx-version-min=$MIN" --extra-libs=-liconv \
-        --pkg-config-flags=--static --disable-shared --enable-static --disable-doc --disable-debug \
+        --pkg-config-flags=--static --enable-gpl --disable-shared --enable-static --disable-doc --disable-debug \
         --disable-network --disable-autodetect --enable-zlib --enable-bzlib --enable-iconv \
         --enable-sdl2 --enable-ffplay > /dev/null
     make -j"$J" > /dev/null
     make install > /dev/null
 done
 for b in ffmpeg ffplay ffprobe; do lipo -create "$S/ffi-arm64/bin/$b" "$S/ffi-x86_64/bin/$b" -output "$P/bin/$b"; done
-cp "$S/ffmpeg-$FF/COPYING.LGPLv2.1" "$P/licenze/ffmpeg_COPYING.LGPLv2.1.txt"
+cp "$S/ffmpeg-$FF/COPYING.GPLv2" "$P/licenze/ffmpeg_COPYING.GPLv2.txt"
 printf 'ffmpeg %s (https://ffmpeg.org/releases/ffmpeg-%s.tar.xz), compilato con costruisci.sh di questo repository\n' $FF $FF > "$P/licenze/ffmpeg_SORGENTI.txt"
 
 echo "=== controllo"
